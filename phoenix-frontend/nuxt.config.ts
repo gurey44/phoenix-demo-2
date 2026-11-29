@@ -40,7 +40,9 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-    preset: "node-server",
+    // Demo repo only: Vercel sets VERCEL=1 during its builds. Everywhere else
+    // (DigitalOcean Docker, local) this stays the original node-server preset.
+    preset: process.env.VERCEL ? "vercel" : "node-server",
     compressPublicAssets: true,
     errorHandler: "~/server/utils/cartCacheError.ts",
   },
